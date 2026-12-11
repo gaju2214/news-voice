@@ -1,0 +1,100 @@
+:root {
+  --bg: #f4f2ee;
+  --card: #fff;
+  --ink: #17181c;
+  --muted: #5d616b;
+  --line: #d9d5cd;
+  --accent: #b3141d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, "Noto Sans Devanagari", sans-serif;
+}
+
+header {
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 6px solid var(--accent);
+  padding: 24px max(20px, calc((100% - 680px) / 2));
+}
+header h1 { margin: 0; font-size: 28px; }
+header p { margin: 4px 0 0; color: #c9ccd3; }
+
+main { max-width: 720px; margin: 0 auto; padding: 20px; }
+
+form, details, #result {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+summary { cursor: pointer; font-weight: 600; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+fieldset[hidden] { display: none; }
+legend, label { font-weight: 600; }
+legend { margin-bottom: 6px; }
+
+.choices label {
+  display: inline-block;
+  font-weight: 400;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 0 8px 8px 0;
+  cursor: pointer;
+}
+.choices label:has(:checked) { border-color: var(--accent); background: #fdecec; }
+input[type="radio"] { accent-color: var(--accent); }
+
+input[type="text"], input[type="password"], input[type="file"], textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+textarea { resize: vertical; }
+#text { font-size: 18px; line-height: 1.7; }
+
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+#count, .hint { color: var(--muted); font-size: 14px; }
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: wait; }
+button.secondary {
+  width: auto;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+#status { min-height: 1.5em; }
+#status.error { color: var(--accent); font-weight: 600; }
+
+#result[hidden] { display: none; }
+audio { width: 100%; margin-bottom: 10px; }
+#download { color: var(--accent); font-weight: 600; }

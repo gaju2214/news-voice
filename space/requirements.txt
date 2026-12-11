@@ -1,0 +1,7 @@
+git+https://github.com/ai4bharat/IndicF5.git
+transformers<4.50
+torch==2.8.0
+torchaudio==2.8.0
+spaces
+indic-numtowords==1.1.0
+soundfile
